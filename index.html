@@ -39,10 +39,7 @@
       padding: 24px 20px;
     }
 
-    .hero {
-      text-align: center;
-      margin-bottom: 18px;
-    }
+    .hero { text-align: center; margin-bottom: 18px; }
 
     .app-icon {
       width: 76px;
@@ -58,17 +55,8 @@
       color: var(--text);
     }
 
-    h1 {
-      font-size: 1.45rem;
-      font-weight: 700;
-      margin-bottom: 6px;
-    }
-
-    .subtitle {
-      font-size: 0.9rem;
-      color: var(--muted);
-      line-height: 1.5;
-    }
+    h1 { font-size: 1.45rem; font-weight: 700; margin-bottom: 6px; }
+    .subtitle { font-size: 0.9rem; color: var(--muted); line-height: 1.5; }
 
     .ref-box {
       display: flex;
@@ -82,20 +70,8 @@
       margin-bottom: 16px;
     }
 
-    .ref-label {
-      font-size: 0.72rem;
-      color: var(--muted);
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-    }
-
-    .ref-val {
-      font-size: 0.9rem;
-      font-weight: 600;
-      color: var(--text);
-      margin-top: 2px;
-      word-break: break-all;
-    }
+    .ref-label { font-size: 0.72rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+    .ref-val { font-size: 0.9rem; font-weight: 600; color: var(--text); margin-top: 2px; word-break: break-all; }
 
     .copy-btn {
       border: 1px solid var(--border);
@@ -109,16 +85,9 @@
       white-space: nowrap;
     }
 
-    .copy-btn.copied {
-      color: var(--ok);
-      border-color: var(--ok);
-    }
+    .copy-btn.copied { color: var(--ok); border-color: var(--ok); }
 
-    .stack {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
+    .stack { display: flex; flex-direction: column; gap: 10px; }
 
     .btn {
       display: block;
@@ -134,7 +103,6 @@
 
     .dl-btn { background: var(--btn); }
     .dl-btn:hover { background: var(--btn-hover); }
-
     .wa-btn { background: var(--wa); }
     .wa-btn:hover { background: var(--wa-hover); }
 
@@ -164,13 +132,7 @@
     .feat strong { display: block; font-size: 0.82rem; color: var(--text); }
     .feat span { font-size: 0.72rem; color: var(--muted); }
 
-    .hint {
-      margin-top: 14px;
-      font-size: 0.8rem;
-      color: var(--muted);
-      text-align: center;
-      line-height: 1.5;
-    }
+    .hint { margin-top: 14px; font-size: 0.8rem; color: var(--muted); text-align: center; line-height: 1.5; }
 
     .footer {
       margin-top: 16px;
@@ -194,7 +156,7 @@
     <section class="ref-box">
       <div>
         <div class="ref-label">Referral Code</div>
-        <div id="refText" class="ref-val">NONE</div>
+        <div id="refText" class="ref-val">RUBY-9489B23</div>
       </div>
       <button id="copyBtn" class="copy-btn" type="button">Copy</button>
     </section>
@@ -234,17 +196,16 @@
   <script>
     (function () {
       "use strict";
+      const DEFAULT_REF = "RUBY-9489B23";
       const params = new URLSearchParams(window.location.search);
       const rawRef = (params.get("ref") || "").trim();
-      const safeRef = /^[A-Za-z0-9_-]{1,32}$/.test(rawRef) ? rawRef : "NONE";
+      const activeRef = /^[A-Za-z0-9_-]{1,32}$/.test(rawRef) ? rawRef : DEFAULT_REF;
 
       const refText = document.getElementById("refText");
       const copyBtn = document.getElementById("copyBtn");
 
-      refText.textContent = safeRef;
-      if (safeRef !== "NONE") {
-        try { localStorage.setItem("afmir_ref", safeRef); } catch (_) {}
-      }
+      refText.textContent = activeRef;
+      try { localStorage.setItem("afmir_ref", activeRef); } catch (_) {}
 
       copyBtn.addEventListener("click", async function () {
         const val = refText.textContent;
